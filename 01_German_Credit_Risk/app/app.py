@@ -1,14 +1,18 @@
+import os
 import streamlit as st
 import pandas as pd
 import joblib
 import scorecardpy as sc
 
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+OUTPUT_DIR = os.path.join(BASE_DIR, "..", "output")
+
 @st.cache_resource
 def load_artifacts():
-    model = joblib.load("../output/final_adaboost_model.pkl")
-    bins = joblib.load("../output/woe_bins.pkl")
-    features = joblib.load("../output/model_features.pkl")
+    model = joblib.load(os.path.join(OUTPUT_DIR, "final_adaboost_model.pkl"))
+    bins = joblib.load(os.path.join(OUTPUT_DIR, "woe_bins.pkl"))
+    features = joblib.load(os.path.join(OUTPUT_DIR, "model_features.pkl"))
     return model, bins, features
 
 model, bins, model_features = load_artifacts()
