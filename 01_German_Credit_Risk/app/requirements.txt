@@ -1,6 +1,6 @@
 streamlit
 pandas
 joblib
-scikit-learn
-scorecardpy
 scikit-learn==1.9.0
+scorecardpy
+setuptools<81
