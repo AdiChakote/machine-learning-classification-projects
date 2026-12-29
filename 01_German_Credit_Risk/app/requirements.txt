@@ -3,4 +3,4 @@ pandas
 joblib
 scikit-learn
 scorecardpy
-setuptools<81
+scikit-learn==1.9.0
